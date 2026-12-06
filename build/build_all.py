@@ -2,11 +2,10 @@
 """Build the live site and every design/* branch into one static preview site.
 
 Each version is built with Jekyll the way GitHub Pages builds www.emipws.org,
-then moved under /<slug>/: root-relative links are rewritten, search engines
-are told not to index it, and a small "draft preview" badge is added. The
-featured design (design-notes.json) is also published at the site root, the
-compare page from site/ goes to /compare/, and designs.json describes every
-version. Designs marked "hidden" are not built.
+then moved under /<slug>/: root-relative links are rewritten and search
+engines are told not to index it. The featured design (design-notes.json) is
+also published at the site root, the compare page from site/ goes to
+/compare/, and designs.json describes every version. Designs marked "hidden" are not built.
 
 Run from the root of a checkout of the `previews` branch:
 
@@ -14,7 +13,6 @@ Run from the root of a checkout of the `previews` branch:
     python3 build/build_all.py --only editorial
 """
 import argparse
-import html
 import json
 import os
 import re
@@ -36,7 +34,6 @@ SRCSET = re.compile(r"""(\ssrcset\s*=\s*)(["'])(.*?)\2""", re.I | re.S)
 CSS_URL = re.compile(r"""(url\(\s*["']?)/(?!/)""", re.I)
 REFRESH = re.compile(r"""(http-equiv=["']refresh["']\s+content=["']\d+;\s*url=)/(?!/)""", re.I)
 HEAD = re.compile(r"<head(\s[^>]*)?>", re.I)
-BODY_END = re.compile(r"</body>", re.I)
 LINK = re.compile(r"""\s(?:href|src)\s*=\s*["']([^"'#?]*)""", re.I)
 
 
@@ -95,8 +92,6 @@ def prefix_srcset(match, base):
 
 def move_under(dest, version, base):
     """Prepare a site built for "/" to be served from `base` ("/" or "/<slug>/")."""
-    badge = (f'<script src="/_hub/badge.js" data-design="{html.escape(version["slug"])}" '
-             f'data-base="{base.rstrip("/")}" data-title="{html.escape(version["title"])}" defer></script>')
     (dest / "CNAME").unlink(missing_ok=True)
     for path in dest.rglob("*"):
         if path.suffix not in (".html", ".css"):
@@ -109,7 +104,6 @@ def move_under(dest, version, base):
             text = REFRESH.sub(lambda m: m.group(1) + base, text)
         if path.suffix == ".html":
             text = HEAD.sub(lambda m: m.group(0) + '<meta name="robots" content="noindex, nofollow">', text, count=1)
-            text = BODY_END.sub(lambda m: badge + m.group(0), text, count=1)
         path.write_text(text, encoding="utf-8", errors="surrogateescape")
 
 

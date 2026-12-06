@@ -37,7 +37,7 @@ The compare page always shows the live site as **Current site**, built straight 
 
 ## How the previews are built
 
-[`build/build_all.py`](build/build_all.py) builds the live site and every `design/*` branch with the gems GitHub Pages uses ([`build/Gemfile`](build/Gemfile)), then moves each one under `/<name>/`: root-relative links are rewritten, pages are marked `noindex` so they don't compete with www.emipws.org in search results, and a small "Draft preview" badge links back to the compare page. It also reports internal links that point nowhere.
+[`build/build_all.py`](build/build_all.py) builds the live site and every `design/*` branch with the gems GitHub Pages uses ([`build/Gemfile`](build/Gemfile)), then moves each one under `/<name>/`: root-relative links are rewritten, pages are marked `noindex` so they don't compete with www.emipws.org in search results. It also reports internal links that point nowhere.
 
 The [Build previews](../../actions/workflows/previews.yml) workflow runs when this branch or a design branch is pushed, once a day, and on demand (**Run workflow**). To try a build locally with your own branches:
 
