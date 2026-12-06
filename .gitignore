@@ -4,3 +4,4 @@ _src/
 site/designs.json
 .sass-cache/
 _root/
+__pycache__/
