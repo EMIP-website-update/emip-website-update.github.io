@@ -4,7 +4,7 @@ main:
   - title: "EMIP '27"
     url: /
     section: workshop
-  - title: "Past events"
+  - title: "Past workshops"
     url: /workshop/previous-workshops/
     section: past
   - title: "Dataset"
@@ -38,7 +38,7 @@ workshop:
   - title: "Co-located event"
     url: /#co-located
 
-# Side menus of the other sections (past events are listed from _data/editions.yml).
+# Side menus of the other sections (past workshops are listed from _data/editions.yml).
 dataset:
   - title: "The EMIP dataset"
     url: /dataset/
