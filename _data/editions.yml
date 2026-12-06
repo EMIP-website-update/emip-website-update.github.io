@@ -51,7 +51,7 @@
   place: Online
   date: Nov 29 – Dec 3, 2021
   url: /emip-2021-ii/
-  in_year_list: false
+  menu_label: 2021b   # two workshops in 2021: told apart in the side menu
 
 - year: 2021
   ordinal: Eighth
@@ -59,6 +59,7 @@
   place: Online
   date: May 27, 2021
   url: /workshop/emip-2021/
+  menu_label: 2021a
 
 - year: 2020
   ordinal: Seventh

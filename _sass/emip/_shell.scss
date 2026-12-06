@@ -18,13 +18,13 @@
 .site-menu a[aria-current="page"],
 .site-menu a.is-current { color: var(--ink); font-weight: 600; }
 
+/* One typeface in the whole menu: the label is the same sans in small capitals. */
 .site-menu__label {
-  margin: 0 0 0.45rem;
-  font-family: var(--serif);
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.04em;
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -34,10 +34,8 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.2rem 0.5rem;
-  font-family: var(--mono);
-  font-size: 0.8125rem;
 }
-.site-menu__years a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
+.site-menu__years a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
 .site-menu__sub {
   margin-top: 0.6rem !important;
@@ -51,8 +49,7 @@
   margin-bottom: 1.5rem !important;
   padding-bottom: 1rem !important;
   border-bottom: 1px solid var(--rule);
-  font-family: var(--serif);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 .site-menu__top a { color: var(--ink); }
 
@@ -95,5 +92,5 @@
   }
   .site-menu { font-size: 1rem; }
   .site-menu__list li { padding: 0.4rem 0; }
-  .site-menu__years { grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 0.9375rem; gap: 0.5rem; }
+  .site-menu__years { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
 }
